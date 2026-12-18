@@ -363,3 +363,96 @@
   border: 1px solid var(--color-border);
   font-weight: 600;
 }
+
+/* ---------- Password Lab ---------- */
+.lab {
+  max-width: 720px;
+}
+
+.lab-card {
+  margin-top: var(--space-6);
+}
+
+.lab-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: var(--space-2);
+}
+
+.password-row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.password-input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap-size);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--text-lg) var(--font-mono);
+}
+
+.password-input:focus-visible {
+  border-color: var(--color-primary);
+}
+
+/* 4 bars that light up with the strength level */
+.strength-meter {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.strength-meter span {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  transition: background 0.2s ease;
+}
+
+.level-0 span:nth-child(-n + 1) { background: var(--color-danger); }
+.level-1 span:nth-child(-n + 2) { background: var(--color-danger); }
+.level-2 span:nth-child(-n + 2) { background: var(--color-warning); }
+.level-3 span:nth-child(-n + 3) { background: var(--color-success); }
+.level-4 span:nth-child(-n + 4) { background: var(--color-success); }
+
+.strength-label {
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.checks {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+
+.check-pass { color: var(--color-success); }
+.check-fail { color: var(--color-muted); }
+
+.generated {
+  font: var(--text-lg) var(--font-mono);
+  color: var(--color-primary);
+  overflow-wrap: anywhere;
+  margin: var(--space-4) 0;
+}
+
+.generated:empty {
+  display: none;
+}
+
+.tips {
+  margin: 0;
+  padding-left: var(--space-6);
+}
+
+.tips li + li {
+  margin-top: var(--space-2);
+}
