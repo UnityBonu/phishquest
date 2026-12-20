@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>PhishQuest – Spot the scam before it spots you</title>
-    <meta name="description" content="Learn to spot phishing messages and build strong passwords through a short, fun quiz game." />
+    <meta name="description" content="Learn to spot phishing messages and build strong passwords through a short, fun quiz game. In English, Russian and Kyrgyz." />
 
-    <!-- Fonts from Google Fonts -->
+    <!-- Fonts from Google Fonts (both include Cyrillic, for Russian and Kyrgyz) -->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,13 +15,15 @@
       rel="stylesheet"
     />
 
-    <!-- Order matters: tokens first, then base, then components -->
+    <!-- Order matters: tokens first, then base, then components, then animations -->
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/motion.css" />
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body data-page="home">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="site-header">
       <div class="container">
@@ -29,70 +31,101 @@
           <img src="img/logo-mark.svg" alt="" width="36" height="36" />
           <span>PhishQuest</span>
         </a>
-        <nav aria-label="Main">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-            <span aria-hidden="true">☰</span>
-            <span class="visually-hidden">Menu</span>
-          </button>
-          <ul class="nav-list" id="site-nav">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="play.html">Play</a></li>
-          <li><a href="password.html">Password Lab</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          </ul>
-        </nav>
+        <div class="header-tools">
+          <!-- Language switcher: the choice is saved in the browser -->
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+            <button type="button" data-lang="ky" lang="ky" aria-label="Кыргызча" aria-pressed="false">KY</button>
+          </div>
+          <nav aria-label="Main" data-i18n-attr="aria-label:nav.label">
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+              <span aria-hidden="true">☰</span>
+              <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+            </button>
+            <ul class="nav-list" id="site-nav">
+              <li><a href="index.html" data-i18n="nav.home" aria-current="page">Home</a></li>
+              <li><a href="play.html" data-i18n="nav.play">Play</a></li>
+              <li><a href="check.html" data-i18n="nav.check">Checker</a></li>
+              <li><a href="password.html" data-i18n="nav.password">Password Lab</a></li>
+              <li><a href="learn.html" data-i18n="nav.learn">Learn</a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
 
     <main id="main">
       <section class="hero">
+        <!-- Floating chat bubbles in the background: decoration only -->
+        <div class="hero-bg" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
         <div class="container hero-grid">
           <div>
-            <h1 class="hero-title">Spot the scam before it spots you.</h1>
-            <p class="hero-lede">
-              Read 10 messages from SMS, email and Telegram. Some are safe, some are traps.
+            <h1 class="hero-title" data-i18n="home.title">Spot the scam before it spots you.</h1>
+            <p class="hero-lede" data-i18n="home.lede">
+              Read real-looking messages from SMS, email and Telegram. Some are safe, some are traps.
               Decide which is which, then see every red flag explained.
             </p>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="play.html">Start playing</a>
-              <a class="btn btn-secondary" href="password.html">Test a password</a>
+            <div class="btn-row hero-actions">
+              <a class="btn btn-primary" href="play.html" data-i18n="home.cta.play">Start playing</a>
+              <a class="btn btn-secondary" href="check.html" data-i18n="home.cta.check">Check a message</a>
             </div>
           </div>
 
           <!-- Example from the game: one scam with its red flag marked, one safe message -->
-          <figure class="hero-feed" aria-label="Example: a scam text with its fake link circled, next to a safe message">
+          <figure class="hero-feed" aria-label="Example: a scam text with its fake link circled, next to a safe message" data-i18n-attr="aria-label:home.ex.label">
             <div class="bubble">
               <p class="bubble-from">+998 90 123 45 67 <span class="channel">SMS</span></p>
               <p class="bubble-text">
-                Your Click card is blocked. Verify now:
+                <span data-i18n="home.ex.text">Your Click card is blocked. Verify now:</span>
                 <span class="flagged">click-uz-secure.top/verify<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8C70 0 160 2 190 18c14 10 4 30-40 36-50 7-120 4-140-12C-6 30 20 6 60 4"/></svg></span>
               </p>
             </div>
             <figcaption class="annotation">
               <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M24 26C10 24 6 16 6 4M2 9l4-6 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Fake domain. The real one is click.uz
+              <span data-i18n="home.ex.note">Fake domain. The real one is click.uz</span>
             </figcaption>
             <div class="bubble bubble-safe">
-              <p class="bubble-from">Rayana <span class="channel">Telegram</span></p>
-              <p class="bubble-text">Want to go to a cafe for tea tomorrow?</p>
-              <span class="stamp">Legit: a friend, no link</span>
+              <p class="bubble-from"><span data-i18n="home.ex.safeFrom">Rayana</span> <span class="channel">Telegram</span></p>
+              <p class="bubble-text" data-i18n="home.ex.safe">Want to go to a cafe for tea tomorrow?</p>
+              <span class="stamp" data-i18n="home.ex.stamp">Legit: a friend, no link</span>
             </div>
           </figure>
         </div>
       </section>
 
-      <section class="section" aria-label="Ways to practice">
+      <section class="section" aria-label="Ways to practice" data-i18n-attr="aria-label:home.modes">
         <div class="container modes">
-          <div class="mode mode-play">
-            <h2>Phish or Legit?</h2>
-            <p>Fake bank texts, scholarship emails, "free Premium" in Telegram. Ten real-looking messages, one decision each, and a short lesson after every answer.</p>
-            <a class="btn btn-primary" href="play.html">Play 10 messages</a>
+          <div class="mode mode-play reveal">
+            <h2 data-i18n="home.play.title">Phish or Legit?</h2>
+            <div class="level-pills" aria-hidden="true">
+              <span class="pill-easy">●</span><span class="pill-medium">●●</span><span class="pill-hard">●●●</span>
+            </div>
+            <p data-i18n="home.play.text">Fake bank texts, "new number" relatives, "free Premium" in Telegram. Three levels, points, ranks and badges, with a short lesson after every answer.</p>
+            <a class="btn btn-primary" href="play.html" data-i18n="home.play.btn">Choose a level</a>
           </div>
-          <div class="mode mode-lab">
-            <h2>Password Lab</h2>
+          <div class="mode mode-daily reveal">
+            <div class="mode-head">
+              <h2 data-i18n="home.daily.title">Daily challenge</h2>
+              <span class="calendar" aria-hidden="true"><span id="home-day">20</span></span>
+            </div>
+            <p data-i18n="home.daily.text">3 new messages every day, the same for everyone. Come back tomorrow to keep your streak.</p>
+            <p class="streak-chip" id="home-streak" hidden></p>
+            <a class="btn btn-primary" href="play.html?mode=daily" data-i18n="home.daily.btn">Play today's challenge</a>
+          </div>
+          <div class="mode mode-check reveal">
+            <span class="mode-icon scan-icon" aria-hidden="true">🔍</span>
+            <h2 data-i18n="home.check.title">Got a strange message?</h2>
+            <p class="muted" data-i18n="home.check.text">Paste it into the checker. It marks the red flags and explains them. Nothing leaves your browser.</p>
+            <a class="btn btn-secondary" href="check.html" data-i18n="home.check.btn">Open the checker</a>
+          </div>
+          <div class="mode mode-lab reveal">
+            <h2 data-i18n="home.lab.title">Password Lab</h2>
             <div class="mini-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <p class="muted">See how long a password would take to crack, and get a passphrase you can remember.</p>
-            <a class="btn btn-secondary" href="password.html">Open the lab</a>
+            <p class="muted" data-i18n="home.lab.text">See how long a password would take to crack, and get a passphrase you can remember.</p>
+            <a class="btn btn-secondary" href="password.html" data-i18n="home.lab.btn">Open the lab</a>
           </div>
         </div>
       </section>
@@ -101,12 +134,13 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-inner">
-          <p>Made for 305 CodeFest, December 2026</p>
-          <a href="https://github.com/UnityBonu/phishquest">Source on GitHub</a>
+          <p data-i18n="footer.made">Made for 305 CodeFest, December 2026</p>
+          <a href="https://github.com/UnityBonu/phishquest" data-i18n="footer.source">Source on GitHub</a>
         </div>
       </div>
     </footer>
 
     <script src="js/nav.js"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

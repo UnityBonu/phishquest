@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Check a message – PhishQuest</title>
+    <meta name="description" content="Paste a suspicious SMS, Telegram message or link and see its red flags explained. Runs in your browser." />
+
+    <!-- Fonts from Google Fonts (both include Cyrillic, for Russian and Kyrgyz) -->
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Order matters: tokens first, then base, then components, then animations -->
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+  </head>
+  <body data-page="check">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container">
+        <a class="logo" href="index.html">
+          <img src="img/logo-mark.svg" alt="" width="36" height="36" />
+          <span>PhishQuest</span>
+        </a>
+        <div class="header-tools">
+          <!-- Language switcher: the choice is saved in the browser -->
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+            <button type="button" data-lang="ky" lang="ky" aria-label="Кыргызча" aria-pressed="false">KY</button>
+          </div>
+          <nav aria-label="Main" data-i18n-attr="aria-label:nav.label">
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+              <span aria-hidden="true">☰</span>
+              <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+            </button>
+            <ul class="nav-list" id="site-nav">
+              <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+              <li><a href="play.html" data-i18n="nav.play">Play</a></li>
+              <li><a href="check.html" data-i18n="nav.check" aria-current="page">Checker</a></li>
+              <li><a href="password.html" data-i18n="nav.password">Password Lab</a></li>
+              <li><a href="learn.html" data-i18n="nav.learn">Learn</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="section">
+        <div class="container checker">
+          <div class="page-head">
+            <h1 data-i18n="check.title">Check a suspicious message</h1>
+            <p class="muted" data-i18n="check.lede">Paste an SMS, Telegram message, email or link. PhishQuest marks the red flags and explains each one.</p>
+          </div>
+
+          <form class="card check-form" id="check-form">
+            <label class="lab-label" for="check-input" data-i18n="check.label">Message or link</label>
+            <div class="scan-wrap" id="scan-wrap">
+              <textarea class="check-input" id="check-input" rows="5" spellcheck="false"
+                placeholder="Paste the message here…" data-i18n-attr="placeholder:check.placeholder"
+                aria-describedby="check-privacy"></textarea>
+              <span class="scan-line" aria-hidden="true"></span>
+            </div>
+            <p class="privacy-note" id="check-privacy"><span aria-hidden="true">🔒</span> <span data-i18n="check.privacy">The check runs inside your browser. Your message is never sent or saved.</span></p>
+            <p class="form-error" id="check-error" role="alert"></p>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" data-i18n="check.btn">Check</button>
+              <button class="btn btn-secondary" type="button" id="check-clear" data-i18n="check.clear">Clear</button>
+            </div>
+            <div class="examples">
+              <p class="examples-label" data-i18n="check.examples">Or try an example:</p>
+              <div class="chip-row">
+                <button class="chip" type="button" data-example="1" data-i18n="check.ex1">Bank SMS</button>
+                <button class="chip" type="button" data-example="2" data-i18n="check.ex2">"Mom, new number"</button>
+                <button class="chip" type="button" data-example="3" data-i18n="check.ex3">Prize</button>
+                <button class="chip" type="button" data-example="4" data-i18n="check.ex4">Real bank code</button>
+              </div>
+            </div>
+          </form>
+
+          <!-- The result: filled in by check.js -->
+          <section class="card check-result" id="check-result" aria-labelledby="result-title" hidden tabindex="-1">
+            <h2 class="visually-hidden" id="result-title" data-i18n="check.result">Result</h2>
+            <div class="verdict" id="verdict">
+              <div class="gauge" aria-hidden="true">
+                <svg viewBox="0 0 120 70">
+                  <path class="gauge-track" d="M10 62a50 50 0 0 1 100 0" />
+                  <path class="gauge-fill" id="gauge-fill" d="M10 62a50 50 0 0 1 100 0" pathLength="100" />
+                </svg>
+                <span class="gauge-needle" id="gauge-needle"></span>
+              </div>
+              <div>
+                <p class="verdict-title" id="verdict-title"></p>
+                <p class="verdict-count" id="verdict-count"></p>
+              </div>
+            </div>
+            <p class="verdict-advice" id="verdict-advice"></p>
+            <div class="marked" id="marked-wrap">
+              <h3 data-i18n="check.marked">Red flags marked in your message</h3>
+              <p class="bubble bubble-text marked-text" id="marked-text"></p>
+            </div>
+            <ol class="flag-cards" id="flag-cards"></ol>
+            <p class="muted small" data-i18n="check.note">This is an automatic check based on common scam patterns. New tricks can slip through, so trust your instincts too.</p>
+          </section>
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <p data-i18n="footer.made">Made for 305 CodeFest, December 2026</p>
+          <a href="https://github.com/UnityBonu/phishquest" data-i18n="footer.source">Source on GitHub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/nav.js"></script>
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/check.js"></script>
+  </body>
+</html>

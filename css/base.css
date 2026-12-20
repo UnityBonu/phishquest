@@ -86,6 +86,11 @@ img {
   color: var(--color-ink-soft);
 }
 
+/* The hidden attribute always wins, even over classes like .btn that set display */
+[hidden] {
+  display: none !important;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;

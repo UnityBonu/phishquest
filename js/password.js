@@ -3,6 +3,9 @@
 // Everything happens inside the browser. The password is never saved,
 // never logged and never sent anywhere.
 
+import { t, tp } from "./i18n.js";
+import { scramble, replay } from "./fx.js";
+
 // ---------- Data ----------
 
 // A small list of very common passwords (real leaks are full of these),
@@ -43,7 +46,8 @@ const labelEl = document.querySelector("#strength-label");
 const crackEl = document.querySelector("#crack-time");
 const checksEl = document.querySelector("#checks");
 const generateBtn = document.querySelector("#btn-generate");
-const generatedEl = document.querySelector("#generated");
+const generatedEl = document.querySelector("#generated"); // read by screen readers
+const generatedVisual = document.querySelector("#generated-visual"); // the animated copy
 const copyBtn = document.querySelector("#btn-copy");
 const copyStatus = document.querySelector("#copy-status");
 
@@ -150,17 +154,16 @@ function crackTime(bits) {
     ["minute", 60],
     ["second", 1],
   ];
-  if (seconds < 1) return "instantly";
-  if (seconds > 31536000 * 1e6) return "more than a million years";
-  if (seconds > 31536000 * 1000) return "thousands of years";
-  if (seconds > 31536000 * 100) return `about ${Math.round(seconds / 31536000 / 100)} centuries`;
+  // "about 3 days" / "примерно 3 дня" / "болжол менен 3 күн"
+  const about = (value, unit) => t("pw.time.about", { n: value, unit: tp(`pw.unit.${unit}`, value) });
+  if (seconds < 1) return t("pw.time.instant");
+  if (seconds > 31536000 * 1e6) return t("pw.time.million");
+  if (seconds > 31536000 * 1000) return t("pw.time.thousands");
+  if (seconds > 31536000 * 100) return about(Math.round(seconds / 31536000 / 100), "century");
   for (const [name, size] of units) {
-    if (seconds >= size) {
-      const value = Math.round(seconds / size);
-      return `about ${value} ${name}${value === 1 ? "" : "s"}`;
-    }
+    if (seconds >= size) return about(Math.round(seconds / size), name);
   }
-  return "instantly";
+  return t("pw.time.instant");
 }
 
 // Gives a level from 0 (very weak) to 4 (very strong)
@@ -172,13 +175,7 @@ function strengthLevel(bits) {
   return 4;
 }
 
-const LEVELS = [
-  { name: "Very weak", className: "level-0" },
-  { name: "Weak", className: "level-1" },
-  { name: "Okay", className: "level-2" },
-  { name: "Strong", className: "level-3" },
-  { name: "Very strong", className: "level-4" },
-];
+let lastLevel = null; // to make the meter bounce only when the level changes
 
 // ---------- Show the result on the page ----------
 function update() {
@@ -186,7 +183,8 @@ function update() {
 
   if (password === "") {
     meter.className = "strength-meter";
-    labelEl.textContent = "Start typing to see how strong your password is.";
+    lastLevel = null;
+    labelEl.textContent = t("pw.start");
     crackEl.textContent = "";
     checksEl.innerHTML = "";
     return;
@@ -194,20 +192,22 @@ function update() {
 
   const bits = estimateBits(password);
   const level = strengthLevel(bits);
-  meter.className = `strength-meter ${LEVELS[level].className}`;
-  labelEl.textContent = `Strength: ${LEVELS[level].name}`;
-  crackEl.textContent = `Time to crack: ${crackTime(bits)}`;
+  meter.className = `strength-meter level-${level}`;
+  if (level !== lastLevel) replay(meter, "anim-level");
+  lastLevel = level;
+  labelEl.textContent = t("pw.strength", { level: t(`pw.level.${level}`) });
+  crackEl.textContent = t("pw.crack", { time: crackTime(bits) });
 
   // The checklist: [passed?, text]
   const checks = [
-    [password.length >= 12, "At least 12 characters"],
-    [/[a-z]/.test(password) && /[A-Z]/.test(password), "Upper and lower case letters"],
-    [/[0-9]/.test(password), "At least one number"],
-    [/[^a-zA-Z0-9]/.test(password), "At least one symbol (! ? # - …)"],
-    [!isCommon(password), "Not a common password"],
-    [!hasCommonWordOrYear(password), "No city names, common words or years"],
-    [!hasSequence(password), "No easy sequences (1234, abcd, qwerty)"],
-    [!hasRepeats(password), "No repeated characters (aaa, 111)"],
+    [password.length >= 12, t("pw.check.length")],
+    [/[a-z]/.test(password) && /[A-Z]/.test(password), t("pw.check.case")],
+    [/[0-9]/.test(password), t("pw.check.number")],
+    [/[^a-zA-Z0-9]/.test(password), t("pw.check.symbol")],
+    [!isCommon(password), t("pw.check.common")],
+    [!hasCommonWordOrYear(password), t("pw.check.words")],
+    [!hasSequence(password), t("pw.check.sequence")],
+    [!hasRepeats(password), t("pw.check.repeat")],
   ];
 
   checksEl.innerHTML = "";
@@ -223,7 +223,7 @@ function update() {
 function toggleVisibility() {
   const isHidden = input.type === "password";
   input.type = isHidden ? "text" : "password";
-  toggleBtn.textContent = isHidden ? "Hide" : "Show";
+  toggleBtn.textContent = isHidden ? t("pw.hide") : t("pw.show");
   toggleBtn.setAttribute("aria-pressed", String(isHidden));
 }
 
@@ -243,7 +243,10 @@ function generatePassphrase() {
     words.push(word);
   }
   const number = String(randomIndex(90) + 10); // two digits, 10–99
-  generatedEl.textContent = `${words.join("-")}-${number}`;
+  const phrase = `${words.join("-")}-${number}`;
+  generatedEl.textContent = phrase;
+  generatedEl.parentElement.hidden = false;
+  scramble(generatedVisual, phrase); // letters "decode" into the passphrase
   copyBtn.hidden = false;
   copyStatus.textContent = "";
 }
@@ -251,9 +254,9 @@ function generatePassphrase() {
 async function copyPassphrase() {
   try {
     await navigator.clipboard.writeText(generatedEl.textContent);
-    copyStatus.textContent = "Copied!";
+    copyStatus.textContent = t("pw.copied");
   } catch {
-    copyStatus.textContent = "Could not copy. Select the text and copy it yourself.";
+    copyStatus.textContent = t("pw.copyFail");
   }
 }
 
@@ -262,5 +265,12 @@ input.addEventListener("input", update);
 toggleBtn.addEventListener("click", toggleVisibility);
 generateBtn.addEventListener("click", generatePassphrase);
 copyBtn.addEventListener("click", copyPassphrase);
+
+// After a language switch: redraw the result and keep the Show/Hide label right
+document.addEventListener("langchange", () => {
+  toggleBtn.textContent = input.type === "password" ? t("pw.show") : t("pw.hide");
+  copyStatus.textContent = "";
+  update();
+});
 
 update();

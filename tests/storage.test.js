@@ -48,3 +48,10 @@ test("the game still works when the browser blocks storage", () => {
   assert.equal(saveBestScore(5), false);
   globalThis.localStorage = real;
 });
+
+test("load and save keep any value as JSON", async () => {
+  const { load, save } = await import("../js/storage.js");
+  assert.equal(load("missing", 42), 42);
+  save("stats", { points: 120, badges: ["first"] });
+  assert.deepEqual(load("stats", null), { points: 120, badges: ["first"] });
+});
