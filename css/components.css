@@ -456,3 +456,28 @@
 .tips li + li {
   margin-top: var(--space-2);
 }
+
+/* ---------- Review of mistakes (results screen) ---------- */
+.message-card:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}
+
+.review {
+  text-align: left;
+  margin: 0 0 var(--space-4);
+}
+
+.review h3 {
+  font-size: var(--text-base);
+  text-align: center;
+}
+
+.review-list {
+  margin: 0;
+  padding-left: var(--space-6);
+}
+
+.review-list li + li {
+  margin-top: var(--space-2);
+}
