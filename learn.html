@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Learn the red flags – PhishQuest</title>
-    <meta name="description" content="Six warning signs that a message is a phishing scam." />
+    <meta name="description" content="Six warning signs that a message is a phishing scam, and what to do if you already clicked." />
 
-    <!-- Fonts from Google Fonts -->
+    <!-- Fonts from Google Fonts (both include Cyrillic, for Russian and Kyrgyz) -->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,13 +15,15 @@
       rel="stylesheet"
     />
 
-    <!-- Order matters: tokens first, then base, then components -->
+    <!-- Order matters: tokens first, then base, then components, then animations -->
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/motion.css" />
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body data-page="learn">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="site-header">
       <div class="container">
@@ -29,42 +31,103 @@
           <img src="img/logo-mark.svg" alt="" width="36" height="36" />
           <span>PhishQuest</span>
         </a>
-        <nav aria-label="Main">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-            <span aria-hidden="true">☰</span>
-            <span class="visually-hidden">Menu</span>
-          </button>
-          <ul class="nav-list" id="site-nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="play.html">Play</a></li>
-          <li><a href="password.html">Password Lab</a></li>
-          <li><a href="learn.html" aria-current="page">Learn</a></li>
-          </ul>
-        </nav>
+        <div class="header-tools">
+          <!-- Language switcher: the choice is saved in the browser -->
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+            <button type="button" data-lang="ky" lang="ky" aria-label="Кыргызча" aria-pressed="false">KY</button>
+          </div>
+          <nav aria-label="Main" data-i18n-attr="aria-label:nav.label">
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+              <span aria-hidden="true">☰</span>
+              <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+            </button>
+            <ul class="nav-list" id="site-nav">
+              <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+              <li><a href="play.html" data-i18n="nav.play">Play</a></li>
+              <li><a href="check.html" data-i18n="nav.check">Checker</a></li>
+              <li><a href="password.html" data-i18n="nav.password">Password Lab</a></li>
+              <li><a href="learn.html" data-i18n="nav.learn" aria-current="page">Learn</a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
 
     <main id="main">
-    <section class="section">
-      <div class="container">
-        <div class="page-head">
-          <h1>Learn the red flags</h1>
-          <p class="muted">Coming soon: six warning signs every scam message shows. Until then, the game explains each one as you play.</p>
+      <section class="section">
+        <div class="container">
+          <div class="page-head">
+            <h1 data-i18n="learn.title">Learn the red flags</h1>
+            <p class="muted" data-i18n="learn.lede">Almost every scam message shows at least one of these six signs.</p>
+          </div>
+          <ol class="learn-grid">
+              <li class="learn-card reveal">
+                <span class="learn-num" aria-hidden="true">1</span>
+                <h2 data-i18n="learn.1.title">Rush and fear</h2>
+                <p data-i18n="learn.1.text">"Your card is blocked", "deleted in 24 hours", "pay today to avoid a fine". Fear and deadlines make you act before you think.</p>
+                <p class="learn-ex"><span class="learn-ex-label" data-i18n="learn.example">Example</span> <mark data-i18n="learn.1.ex">Your account will be deleted in 24 hours</mark></p>
+              </li>
+              <li class="learn-card reveal">
+                <span class="learn-num" aria-hidden="true">2</span>
+                <h2 data-i18n="learn.2.title">Strange links</h2>
+                <p data-i18n="learn.2.text">Read a domain from the right: salyk.gov.kg-pay.com belongs to kg-pay.com. Watch for .top, .xyz, short links and swapped letters.</p>
+                <p class="learn-ex"><span class="learn-ex-label" data-i18n="learn.example">Example</span> <mark data-i18n="learn.2.ex">mbаnk.kg (the а is Cyrillic)</mark></p>
+              </li>
+              <li class="learn-card reveal">
+                <span class="learn-num" aria-hidden="true">3</span>
+                <h2 data-i18n="learn.3.title">Asking for codes</h2>
+                <p data-i18n="learn.3.text">An SMS code, password or CVV is a key to your account. Nobody legit will ever ask for it, not even "bank security".</p>
+                <p class="learn-ex"><span class="learn-ex-label" data-i18n="learn.example">Example</span> <mark data-i18n="learn.3.ex">Send us the code you just received</mark></p>
+              </li>
+              <li class="learn-card reveal">
+                <span class="learn-num" aria-hidden="true">4</span>
+                <h2 data-i18n="learn.4.title">Too good to be true</h2>
+                <p data-i18n="learn.4.text">You won a prize you never entered? 1000 som a day for liking pictures? That's bait.</p>
+                <p class="learn-ex"><span class="learn-ex-label" data-i18n="learn.example">Example</span> <mark data-i18n="learn.4.ex">Congratulations! You won an iPhone 17</mark></p>
+              </li>
+              <li class="learn-card reveal">
+                <span class="learn-num" aria-hidden="true">5</span>
+                <h2 data-i18n="learn.5.title">Pay first</h2>
+                <p data-i18n="learn.5.text">A small delivery fee, a registration fee, a "safe deal". Real prizes and buyers never ask you to pay first.</p>
+                <p class="learn-ex"><span class="learn-ex-label" data-i18n="learn.example">Example</span> <mark data-i18n="learn.5.ex">Pay 45 som to reschedule delivery</mark></p>
+              </li>
+              <li class="learn-card reveal">
+                <span class="learn-num" aria-hidden="true">6</span>
+                <h2 data-i18n="learn.6.title">Fake identity</h2>
+                <p data-i18n="learn.6.text">"Support", "bank employee", or a friend with a new number. Call the person or company yourself on a number you already know.</p>
+                <p class="learn-ex"><span class="learn-ex-label" data-i18n="learn.example">Example</span> <mark data-i18n="learn.6.ex">Mom, it's me, this is my new number</mark></p>
+              </li>
+          </ol>
+
+          <section class="card help-card reveal" aria-labelledby="help-title">
+            <h2 id="help-title" data-i18n="learn.help.title">Already clicked or paid?</h2>
+            <ol class="tips">
+              <li data-i18n="learn.help.1">Call your bank on the number printed on your card and block the card.</li>
+              <li data-i18n="learn.help.2">Change the password of the account you entered, and turn on two-step verification.</li>
+              <li data-i18n="learn.help.3">In Telegram: Settings → Devices, end all other sessions.</li>
+              <li data-i18n="learn.help.4">Warn your friends: scammers often write to them next from your account.</li>
+            </ol>
+          </section>
+          <div class="btn-row learn-actions">
+            <a class="btn btn-primary" href="play.html" data-i18n="learn.cta">Practice with the game</a>
+            <a class="btn btn-secondary" href="check.html" data-i18n="home.cta.check">Check a message</a>
+          </div>
         </div>
-        <a class="btn btn-primary" href="play.html">Start playing</a>
-      </div>
-    </section>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
         <div class="footer-inner">
-          <p>Made for 305 CodeFest, December 2026</p>
-          <a href="https://github.com/UnityBonu/phishquest">Source on GitHub</a>
+          <p data-i18n="footer.made">Made for 305 CodeFest, December 2026</p>
+          <a href="https://github.com/UnityBonu/phishquest" data-i18n="footer.source">Source on GitHub</a>
         </div>
       </div>
     </footer>
 
     <script src="js/nav.js"></script>
+    <script type="module" src="js/app.js"></script>
   </body>
 </html>

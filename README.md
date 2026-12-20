@@ -2,12 +2,15 @@
 
 **Play it live: https://unitybonu.github.io/phishquest/**
 
-PhishQuest teaches you to spot online scams in a few minutes.
+PhishQuest teaches you to spot online scams in a few minutes, in **English, Russian and Kyrgyz** (switch with EN / RU / KY in the header).
 
-- **Phish or Legit?** Read 10 real-looking SMS, email and Telegram messages and decide if each one is a scam. After every answer the red flags are highlighted and explained, and the results screen reviews your mistakes.
+- **Phish or Legit?** 24 real-looking SMS, email and Telegram messages with local examples (Mbank, Optima, Lalafo, parcel and tax scams, "Mom, it's my new number"). Three levels (Easy, Medium, Hard), points, ranks and 11 badges. After every answer the red flags are highlighted and explained.
+- **Daily challenge:** 3 messages a day, the same for everyone, with a day streak.
+- **Message checker:** paste a suspicious message or link and see its red flags: look-alike domains, hidden Cyrillic letters, requests for codes, "new number" stories and more. It runs entirely in the browser.
 - **Password Lab:** check how strong a password really is and generate a strong passphrase.
+- **Learn:** the six red flags and what to do if you already clicked.
 
-Everything runs in your browser. Nothing is sent to a server.
+Everything runs in your browser. Nothing is sent to a server. All animations switch off when your system asks for reduced motion.
 
 ### Run it on your computer
 

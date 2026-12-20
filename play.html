@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Play – PhishQuest</title>
-    <meta name="description" content="Phish or Legit? Decide for 10 messages and learn the red flags." />
+    <meta name="description" content="Phish or Legit? Three levels, a daily challenge, points and badges." />
 
-    <!-- Fonts from Google Fonts -->
+    <!-- Fonts from Google Fonts (both include Cyrillic, for Russian and Kyrgyz) -->
     <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,13 +15,15 @@
       rel="stylesheet"
     />
 
-    <!-- Order matters: tokens first, then base, then components -->
+    <!-- Order matters: tokens first, then base, then components, then animations -->
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/motion.css" />
   </head>
-  <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+  <body data-page="play">
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
     <header class="site-header">
       <div class="container">
@@ -29,18 +31,27 @@
           <img src="img/logo-mark.svg" alt="" width="36" height="36" />
           <span>PhishQuest</span>
         </a>
-        <nav aria-label="Main">
-          <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
-            <span aria-hidden="true">☰</span>
-            <span class="visually-hidden">Menu</span>
-          </button>
-          <ul class="nav-list" id="site-nav">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="play.html" aria-current="page">Play</a></li>
-          <li><a href="password.html">Password Lab</a></li>
-          <li><a href="learn.html">Learn</a></li>
-          </ul>
-        </nav>
+        <div class="header-tools">
+          <!-- Language switcher: the choice is saved in the browser -->
+          <div class="lang-switch" role="group" aria-label="Language" data-i18n-attr="aria-label:lang.label">
+            <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button>
+            <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+            <button type="button" data-lang="ky" lang="ky" aria-label="Кыргызча" aria-pressed="false">KY</button>
+          </div>
+          <nav aria-label="Main" data-i18n-attr="aria-label:nav.label">
+            <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+              <span aria-hidden="true">☰</span>
+              <span class="visually-hidden" data-i18n="nav.menu">Menu</span>
+            </button>
+            <ul class="nav-list" id="site-nav">
+              <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+              <li><a href="play.html" data-i18n="nav.play" aria-current="page">Play</a></li>
+              <li><a href="check.html" data-i18n="nav.check">Checker</a></li>
+              <li><a href="password.html" data-i18n="nav.password">Password Lab</a></li>
+              <li><a href="learn.html" data-i18n="nav.learn">Learn</a></li>
+            </ul>
+          </nav>
+        </div>
       </div>
     </header>
 
@@ -48,51 +59,95 @@
       <section class="section">
         <div class="container quiz">
           <div class="page-head">
-            <h1>Phish or Legit?</h1>
-            <p class="muted">Read the message the way you would on your phone. Is it a scam or safe?</p>
+            <h1 data-i18n="play.title">Phish or Legit?</h1>
+            <p class="muted" data-i18n="play.lede">Read each message the way you would on your phone. Is it a scam or safe?</p>
           </div>
 
-          <!-- The game: one message at a time -->
-          <div id="game">
+          <!-- Screen 1: choose the daily challenge or a level -->
+          <div id="menu">
+            <section class="daily-card reveal" aria-labelledby="daily-title">
+              <div class="daily-top">
+                <h2 id="daily-title" data-i18n="menu.daily.title">Daily challenge</h2>
+                <p class="streak-chip" id="daily-streak"></p>
+              </div>
+              <p data-i18n="menu.daily.text">3 messages, new every day.</p>
+              <p class="daily-status" id="daily-status" hidden></p>
+              <button class="btn btn-primary" id="btn-daily" type="button" data-i18n="menu.daily.btn">Play today</button>
+            </section>
+
+            <h2 class="menu-heading" data-i18n="menu.levels">Choose a level</h2>
+            <ul class="level-list" id="level-list">
+              <li class="reveal"><button class="level-card level-easy" type="button" data-level="easy"></button></li>
+              <li class="reveal"><button class="level-card level-medium" type="button" data-level="medium"></button></li>
+              <li class="reveal"><button class="level-card level-hard" type="button" data-level="hard"></button></li>
+            </ul>
+
+            <section class="card stats reveal" aria-labelledby="stats-title">
+              <h2 id="stats-title" data-i18n="stats.title">Your progress</h2>
+              <div class="stats-row">
+                <p class="stat"><span class="stat-label" data-i18n="stats.points">Points</span> <strong class="stat-value" id="stat-points">0</strong></p>
+                <p class="stat"><span class="stat-label" data-i18n="stats.rank">Rank</span> <strong class="stat-value" id="stat-rank"></strong></p>
+              </div>
+              <div class="rank-bar" aria-hidden="true"><div class="rank-fill" id="rank-fill"></div></div>
+              <p class="muted" id="rank-next"></p>
+              <h3 class="badges-heading"><span data-i18n="badges.title">Badges</span> <span class="muted" id="badge-count"></span></h3>
+              <ul class="badge-grid" id="badge-grid"></ul>
+            </section>
+          </div>
+
+          <!-- Screen 2: the game, one message at a time -->
+          <div id="game" hidden>
             <p class="quiz-status">
-              <span id="question-counter">Question 1 / 10</span>
-              <span id="score">Score: 0</span>
+              <span class="level-tag" id="level-tag"></span>
+              <span id="question-counter">Message 1 / 8</span>
+              <span class="score-pill" id="score">Points: 0</span>
             </p>
             <div class="progress" aria-hidden="true">
               <div class="progress-bar" id="progress-bar"></div>
             </div>
 
-            <article class="bubble message-card" id="message-card" aria-label="Message" tabindex="-1">
+            <article class="bubble message-card" id="message-card" aria-label="Message" data-i18n-attr="aria-label:game.message" tabindex="-1">
               <p class="bubble-from">
+                <span class="avatar" id="message-avatar" aria-hidden="true"></span>
                 <span id="message-sender">...</span>
                 <span class="channel" id="message-channel">SMS</span>
               </p>
               <p class="bubble-text" id="message-text">Loading...</p>
+              <span class="verdict-stamp" id="verdict-stamp" aria-hidden="true" hidden></span>
             </article>
 
             <div class="answer-row">
-              <button class="btn btn-danger" id="btn-phish">Phish</button>
-              <button class="btn btn-success" id="btn-legit">Legit</button>
+              <button class="btn btn-danger" id="btn-phish" data-i18n="game.phish">Phish</button>
+              <button class="btn btn-success" id="btn-legit" data-i18n="game.legit">Legit</button>
             </div>
 
             <!-- aria-live: screen readers read the feedback out loud -->
             <div class="feedback" id="feedback" aria-live="polite"></div>
-            <button class="btn btn-primary" id="btn-next" hidden>Next message</button>
+            <div class="btn-row game-actions">
+              <button class="btn btn-primary" id="btn-next" hidden>Next message</button>
+              <button class="btn btn-link" id="btn-quit" type="button" data-i18n="game.quit">Back to levels</button>
+            </div>
           </div>
 
-          <!-- Results: shown after the last message -->
+          <!-- Screen 3: results, shown after the last message -->
           <div class="card results" id="results" hidden>
-            <h2 id="result-score" tabindex="-1">You scored 0 / 10</h2>
+            <h2 id="result-score" tabindex="-1">You scored 0 / 8</h2>
             <p id="result-message"></p>
-            <ul class="badge-list" id="result-badges"></ul>
+            <p class="result-points" id="result-points"></p>
+            <p class="result-daily" id="result-daily" hidden></p>
+            <div class="new-badges" id="new-badges" hidden>
+              <h3 data-i18n="res.newBadges">New badges!</h3>
+              <ul class="badge-list" id="new-badge-list"></ul>
+            </div>
             <div class="review" id="result-review" hidden>
-              <h3>Review your mistakes</h3>
+              <h3 data-i18n="res.review">Review your mistakes</h3>
               <ul class="review-list" id="review-list"></ul>
             </div>
             <p class="muted" id="result-best"></p>
             <div class="btn-row">
-              <button class="btn btn-primary" id="btn-again">Play again</button>
-              <a class="btn btn-secondary" href="learn.html">Learn the red flags</a>
+              <button class="btn btn-primary" id="btn-again" data-i18n="res.again">Play again</button>
+              <button class="btn btn-secondary" id="btn-levels" data-i18n="res.levels">Choose a level</button>
+              <a class="btn btn-secondary" href="learn.html" data-i18n="res.learn">Learn the red flags</a>
             </div>
           </div>
         </div>
@@ -102,13 +157,14 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-inner">
-          <p>Made for 305 CodeFest, December 2026</p>
-          <a href="https://github.com/UnityBonu/phishquest">Source on GitHub</a>
+          <p data-i18n="footer.made">Made for 305 CodeFest, December 2026</p>
+          <a href="https://github.com/UnityBonu/phishquest" data-i18n="footer.source">Source on GitHub</a>
         </div>
       </div>
     </footer>
 
     <script src="js/nav.js"></script>
+    <script type="module" src="js/app.js"></script>
     <script type="module" src="js/quiz.js"></script>
   </body>
 </html>
