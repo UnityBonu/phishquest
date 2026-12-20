@@ -2,7 +2,6 @@
    base.css — global styles: reset, body, headings, layout helpers
    ========================================================== */
 
-/* A tiny reset so every browser starts from the same place */
 *,
 *::before,
 *::after {
@@ -14,11 +13,12 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column; /* keeps the footer at the bottom */
-  background: var(--color-bg);
-  color: var(--color-text);
+  background: var(--color-tide);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 main {
@@ -28,18 +28,21 @@ main {
 h1,
 h2,
 h3 {
-  font-family: var(--font-heading);
-  line-height: 1.2;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   margin: 0 0 var(--space-4);
+  text-wrap: balance;
 }
 
 h1 { font-size: var(--text-2xl); }
-h2 { font-size: var(--text-xl); }
-h3 { font-size: var(--text-lg); }
+h2 { font-size: var(--text-lg); }
+h3 { font-size: var(--text-base); }
 
-/* Bigger headings on wider screens (mobile-first) */
-@media (min-width: 600px) {
+@media (min-width: 700px) {
   h1 { font-size: var(--text-3xl); }
+  h2 { font-size: var(--text-xl); }
 }
 
 p {
@@ -47,7 +50,8 @@ p {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-signal);
+  text-underline-offset: 0.2em;
 }
 
 img {
@@ -57,11 +61,10 @@ img {
 
 /* Clear focus ring for keyboard users. Never remove it! */
 :focus-visible {
-  outline: 3px solid var(--color-primary);
+  outline: 3px solid var(--color-signal);
   outline-offset: 3px;
 }
 
-/* Centered column for page content */
 .container {
   width: 100%;
   max-width: var(--content-width);
@@ -69,15 +72,20 @@ img {
   padding: 0 var(--space-4);
 }
 
+@media (min-width: 700px) {
+  .container {
+    padding: 0 var(--space-8);
+  }
+}
+
 .section {
   padding: var(--space-12) 0;
 }
 
 .muted {
-  color: var(--color-muted);
+  color: var(--color-ink-soft);
 }
 
-/* Hidden on screen but still read by screen readers */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -87,15 +95,14 @@ img {
   white-space: nowrap;
 }
 
-/* "Skip to content" link: appears when a keyboard user presses Tab */
 .skip-link {
   position: absolute;
   left: var(--space-4);
   top: -100px;
-  background: var(--color-primary);
-  color: var(--color-on-primary);
+  background: var(--color-ink);
+  color: var(--color-white);
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-pill);
   z-index: 100;
 }
 
@@ -103,9 +110,10 @@ img {
   top: var(--space-4);
 }
 
-/* Respect people who turn off animations in their OS settings */
 @media (prefers-reduced-motion: reduce) {
-  * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;

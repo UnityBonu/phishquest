@@ -35,7 +35,7 @@ const cardEl = document.querySelector("#message-card");
 const reviewEl = document.querySelector("#result-review");
 const reviewListEl = document.querySelector("#review-list");
 
-const CHANNEL_ICONS = { sms: "📱 SMS", email: "✉️ Email", telegram: "💬 Telegram" };
+const CHANNEL_NAMES = { sms: "SMS", email: "Email", telegram: "Telegram" };
 
 // Returns a new array in random order (Fisher–Yates shuffle)
 function shuffle(list) {
@@ -67,7 +67,7 @@ function startGame(moveFocus = true) {
 function showMessage(moveFocus = true) {
   const message = messages[current];
 
-  channelEl.textContent = CHANNEL_ICONS[message.channel];
+  channelEl.textContent = CHANNEL_NAMES[message.channel];
   senderEl.textContent = message.sender;
   textEl.textContent = message.text; // plain text, no highlights yet
 
@@ -80,6 +80,8 @@ function showMessage(moveFocus = true) {
   feedbackEl.className = "feedback";
   phishBtn.disabled = false;
   legitBtn.disabled = false;
+  phishBtn.classList.remove("is-chosen");
+  legitBtn.classList.remove("is-chosen");
   nextBtn.hidden = true;
 
   // Move focus to the new message, so screen readers read it out loud
@@ -135,14 +137,15 @@ function answer(playerSaysPhish) {
   // Lock the answer buttons so the player can't answer twice
   phishBtn.disabled = true;
   legitBtn.disabled = true;
+  (playerSaysPhish ? phishBtn : legitBtn).classList.add("is-chosen");
 
   // Headline: right or wrong, and what the message really was
-  const verdict = message.isPhish ? "PHISH 🎣" : "LEGIT ✅";
+  const verdict = message.isPhish ? "phish" : "legit";
   const headline = document.createElement("p");
   headline.className = "feedback-title";
   headline.textContent = correct
-    ? `✓ Correct! This one is ${verdict}`
-    : `✗ Not quite. This one is ${verdict}`;
+    ? `Correct. This one is ${verdict}.`
+    : `Not quite. This one is ${verdict}.`;
   feedbackEl.append(headline);
   feedbackEl.classList.add(correct ? "is-correct" : "is-wrong");
 
@@ -173,7 +176,7 @@ function answer(playerSaysPhish) {
   }
 
   // Show the "Next" button and move the keyboard focus to it
-  nextBtn.textContent = current === messages.length - 1 ? "See my results →" : "Next →";
+  nextBtn.textContent = current === messages.length - 1 ? "See my results" : "Next message";
   nextBtn.hidden = false;
   nextBtn.focus();
 }

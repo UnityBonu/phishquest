@@ -223,7 +223,7 @@ function update() {
 function toggleVisibility() {
   const isHidden = input.type === "password";
   input.type = isHidden ? "text" : "password";
-  toggleBtn.textContent = isHidden ? "🙈 Hide" : "👁 Show";
+  toggleBtn.textContent = isHidden ? "Hide" : "Show";
   toggleBtn.setAttribute("aria-pressed", String(isHidden));
 }
 
