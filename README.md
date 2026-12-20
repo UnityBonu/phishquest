@@ -95,7 +95,7 @@ tests/ analyzer · progress · scenarios · storage · strings
 
 | Name | Role | Owned | Find them |
 |------|------|-------|-----------|
-| Bonu | Designer and developer | Idea, design, game content, translations, development | [GitHub](https://github.com/UnityBonu) |
+| Khadichabonu | Designer and developer | Idea, design, game content, translations, development | [GitHub](https://github.com/UnityBonu) |
 
 ---
 
