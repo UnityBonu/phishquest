@@ -1,119 +1,58 @@
 # ⚙️ Prototype Setup Guide
 
-> **Goal:** anyone — a judge, a mentor, a teammate — can clone your project and run it in under 5 minutes.
-> Replace the placeholders below with YOUR project's real steps, then delete anything that doesn't apply.
+> **Fastest way:** just open the live site, nothing to install: **https://unitybonu.github.io/phishquest/**
+
+PhishQuest is a static website: plain HTML, CSS and JavaScript with no build step, no backend and no API keys. You can run it on any computer in under a minute.
 
 ---
 
 ## 📋 Prerequisites
 
-Tell people exactly what they need installed before starting:
-
-| Tool | Version | Check with | Install |
-|------|---------|-----------|---------|
-| Node.js | 18+ | `node -v` | https://nodejs.org |
-| Python | 3.10+ | `python --version` | https://python.org |
-| Git | any | `git -v` | https://git-scm.com |
-
-*(Keep only the rows your project actually needs.)*
-
----
+| Tool | Version | Needed for | Check with |
+|------|---------|-----------|-----------|
+| A modern browser | Chrome, Firefox, Safari or Edge | running the site | |
+| Python | 3.x | a local web server (optional) | `python3 --version` |
+| Node.js | 20+ | running the tests only | `node -v` |
+| Git | any | cloning | `git --version` |
 
 ## 1️⃣ Clone the repository
 
 ```bash
-git clone <repository-link>
-cd <project-folder>
+git clone https://github.com/UnityBonu/phishquest.git
+cd phishquest
 ```
 
 ## 2️⃣ Install dependencies
 
-**Node projects:**
+None. There is nothing to install.
 
-```bash
-npm install
-```
+## 3️⃣ Environment variables
 
-**Python projects:**
-
-```bash
-pip install -r requirements.txt
-```
-
-## 3️⃣ Configure environment variables
-
-If your project uses API keys, NEVER commit them. Instead:
-
-1. Create a file named `.env.example` listing the keys WITHOUT values:
-
-```
-OPENAI_API_KEY=
-DATABASE_URL=
-```
-
-2. Tell users to copy it and fill in their own values:
-
-```bash
-cp .env.example .env
-```
-
-3. Add `.env` to your `.gitignore`.
+None. PhishQuest uses no API keys and sends no data to any server.
 
 ## 4️⃣ Run the project
 
-**Node:**
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000. (Any static server works, for example `npx serve`.)
+
+## 5️⃣ Try it out (30 seconds)
+
+1. Click **Start playing** and pick **Easy**. Decide **Phish** or **Legit** for a message and read the highlighted red flags.
+2. Open **Checker**, tap the **Bank SMS** example and press **Check**. You will see 4 red flags marked inside the message.
+3. Switch the language to **RU** or **KY** in the header. The whole site, including the game, changes language.
+
+## 🧪 Run the tests
 
 ```bash
-npm run dev
+npm test
 ```
 
-**Python:**
+This runs 125 unit tests with Node's built-in test runner. No `npm install` is needed. The same tests run on GitHub Actions for every push and pull request.
 
-```bash
-python main.py
-```
+## 🛟 If something doesn't work
 
-Then open: http://localhost:3000 *(replace with your port)*
-
-## 5️⃣ Try it out
-
-Give a 30-second test path so people see the magic immediately:
-
-1. Open the app
-2. Upload the sample file in `/examples` *(include one!)*
-3. Click "Generate"
-4. See the output
-
----
-
-## 🌐 Can't run it locally? Provide a fallback
-
-Judges may not have time to install things. Always include at least ONE of:
-
-- **Live deployment** — Vercel / Render / Google Cloud link
-- **Screenshots or GIF** — put them in this folder and embed them here
-- **The demo video** — link to it
-
----
-
-## 🆘 Troubleshooting
-
-Add the 2–3 errors your own team hit, e.g.:
-
-- **`command not found: npm`** → Node isn't installed (see Prerequisites)
-- **Port already in use** → stop other apps or change the port in config
-- **Missing API key error** → you skipped step 3 (.env setup)
-
----
-
-## 🧠 Implementation Notes (optional but impressive)
-
-Briefly explain how the pieces fit — judges love a simple architecture story:
-
-```
-[ Frontend (React) ] → [ API (Node/Express) ] → [ OpenAI API ]
-                                ↓
-                        [ Database (Firestore) ]
-```
-
-One or two sentences per box is plenty.
+- **The page is blank when opened from a file:** some browsers block JavaScript modules on `file://`. Use the local server from step 4 or the live site.
+- **Progress disappeared:** progress is saved in your browser's local storage. Private windows clear it when closed.

@@ -1,232 +1,148 @@
-# 🎣 PhishQuest
+<h1 align="center">🎣 PhishQuest</h1>
+<h3 align="center"><em>Spot the scam before it spots you.</em></h3>
 
-**Play it live: https://unitybonu.github.io/phishquest/**
+<p align="center">
+PhishQuest helps people in Kyrgyzstan and Central Asia learn to recognize scam messages by playing a short game with real-looking SMS, email and Telegram messages, in English, Russian and Kyrgyz.
+</p>
 
-PhishQuest teaches you to spot online scams in a few minutes, in **English, Russian and Kyrgyz** (switch with EN / RU / KY in the header).
+<p align="center">
+<strong>▶️ Play it live: <a href="https://unitybonu.github.io/phishquest/">unitybonu.github.io/phishquest</a></strong><br>
+Themes: Cybersecurity · Education · Beginner Friendly
+</p>
 
-- **Phish or Legit?** 24 real-looking SMS, email and Telegram messages with local examples (Mbank, Optima, Lalafo, parcel and tax scams, "Mom, it's my new number"). Three levels (Easy, Medium, Hard), points, ranks and 11 badges. After every answer the red flags are highlighted and explained.
-- **Daily challenge:** 3 messages a day, the same for everyone, with a day streak.
-- **Message checker:** paste a suspicious message or link and see its red flags: look-alike domains, hidden Cyrillic letters, requests for codes, "new number" stories and more. It runs entirely in the browser.
-- **Password Lab:** check how strong a password really is and generate a strong passphrase.
-- **Learn:** the six red flags and what to do if you already clicked.
-
-Everything runs in your browser. Nothing is sent to a server. All animations switch off when your system asks for reduced motion.
-
-### Run it on your computer
-
-Open `index.html` in a browser, or run `python3 -m http.server` in this folder and open http://localhost:8000.
-
-### Run the tests
-
-Needs Node.js 20 or newer, no installs: `npm test`. The tests also run on GitHub for every pull request.
+<p align="center">
+<img src="docs/screenshots/home.png" alt="PhishQuest home page: the headline 'Spot the scam before it spots you' next to a fake bank SMS with its look-alike link circled" width="800">
+</p>
 
 ---
 
-<h1 align="center">🚀 Hackathon Starter Project</h1>
-<h3 align="center"><em>Your complete template for a winning hackathon submission — by Hack University</em></h3>
+# 💡 Inspiration
 
----
+Almost everyone we know has received a message like *"Mbank: your card is blocked, confirm here"* or *"Mom, this is my new number, send money"*. The links look real, the bank names are real, and the message always says it is urgent. People who lose money are not careless. Nobody ever showed them what a fake message looks like.
 
-## 👋 New to hackathons? Start here
-
-Welcome! This template gives you **everything judges expect in a submission**, already organized. You just fill in the blanks.
-
-**Quick Start (5 minutes):**
-
-1. **Click the green "Use this template" button** (top right) → "Create a new repository" — or fork/clone this repo.
-2. **Make your repository public** so judges can see it.
-3. Replace the placeholder text in this README with your project info.
-4. Put your code in the repo and fill in the 4 guides below as you go.
-5. Submit your repo link on Devpost before the deadline. Done! ✅
-
----
-
-## 🗺 Repository Map
-
-```
-starter-hackathon-project/
-├── README.md            ← your project's front page (this file — fill it in!)
-├── devpost/             ← 🏆 how to submit on Devpost + write-up template
-├── prototype/           ← ⚙️ how to document setup so judges can run your code
-├── presentation/        ← 🎤 8-slide pitch structure + speaking guide
-└── demo-video/          ← 🎬 2-minute video script + recording playbook
-```
-
-**Your submission needs 5 things** — each one has a full guide:
-
-| # | Component | Guide | What's inside |
-|---|-----------|-------|---------------|
-| 1 | Project code + README | You are here 📍 | Fill-in template below |
-| 2 | Devpost write-up | [devpost/README.md](devpost/README.md) | Step-by-step submission + copy-paste write-up template |
-| 3 | Working prototype | [prototype/README.md](prototype/README.md) | Setup docs, .env safety, judge-proof fallbacks |
-| 4 | Presentation | [presentation/README.md](presentation/README.md) | 8-slide structure, timing, Q&A prep, demo insurance |
-| 5 | Demo video (2–3 min) | [demo-video/README.md](demo-video/README.md) | Timestamped script, recording & upload checklist |
-
-> 💡 **Tip:** A simple, working, well-explained project beats a complex, broken one. Clarity over complexity — always.
-
----
-
-<h1 align="center">✨ Your Project Starts Here ✨</h1>
-
-> **How to use this template:** every section below has a 🧠 *why judges care*, a ✍️ *how to write it* (with sentence starters you can steal), and a real example. Delete the helper text once you've written yours — what's left IS your project README.
-
----
-
-# 🏷 Project Name + Tagline
-
-**🧠 Why judges care:** it's the first thing they read. A name + one vivid line can make them *want* to scroll down.
-
-**✍️ How to write it:** name it like a product, not a homework assignment. Then add one line: **[Product] helps [who] do [what] by [how].**
-
-| 😴 Plain | 🔥 Better |
-|---------|-----------|
-| "Hackathon Project — a flashcard app" | "**Cramless** — turn 80 pages of lecture notes into a study deck before your coffee gets cold ☕" |
-
-🛠 *Stuck on a name?* Try https://namelix.com (AI name generator) or smash two words together (Snap+Chat, Insta+Gram...).
-
----
-
-# 💡 Inspiration (the story)
-
-**🧠 Why judges care:** they fund/reward problems they BELIEVE. A story makes your problem real; a generic statement makes it forgettable.
-
-**✍️ How to write it:** start with a moment, not a market. Sentence starters:
-
-- "It started when one of us…"
-- "We asked 10 friends and 8 of them said…"
-- "The night before finals, we realized…"
-
-**Example:** *"It started when Maria spent 3 hours making flashcards the night before her bio final — and fell asleep before she could study them. We asked around: every single classmate had done the same thing. Studying tools shouldn't take longer than studying."*
-
-🛠 *Need a stat to back it up?* Search https://statista.com or Google Scholar — one number is plenty.
-
----
+Most anti-phishing training is in English, uses American banks and examples, and reads like a lecture. We wanted something that uses the banks, shops and scams people here actually see (Mbank, Optima, Lalafo, parcel and tax scams, "new number" stories), speaks their language, and takes five minutes instead of an hour.
 
 # ⚡ What It Does
 
-**🧠 Why judges care:** if they can't repeat what your app does in one sentence, you lose them.
+You read a message the way you would on your phone and decide: **Phish or Legit?** After every answer, PhishQuest highlights the red flags right inside the message and explains each one in plain words. After a few rounds you start seeing the tricks on your own.
 
-**✍️ How to write it:** describe the user's journey in 3 beats — **they bring X → your app does Y → they walk away with Z.** No tech words allowed yet (no "API", no "model", no "database").
+| Feature | What you get |
+|---|---|
+| 🎮 **Phish or Legit?** | 24 realistic SMS, email and Telegram messages with local examples. Three levels (Easy, Medium, Hard), points, ranks and 11 badges. |
+| 📅 **Daily challenge** | 3 messages a day, the same for everyone, with a day streak. |
+| 🔍 **Message checker** | Paste a suspicious message or link and see its red flags: look-alike domains, hidden Cyrillic letters in links, requests for codes, threats, "new number" stories and more. |
+| 🔐 **Password Lab** | See how strong a password really is and generate a strong passphrase. |
+| 📖 **Learn** | The six red flags, and what to do if you already clicked. |
+| 🌐 **Three languages** | English, Russian and Kyrgyz. Switch any time with EN / RU / KY. |
 
-**Example:** *"Drop in your messy lecture notes. Cramless reads them, finds what's actually testable, and hands you back a ready-to-study flashcard deck — in under 10 seconds."*
+Everything runs in your browser. **Nothing you type is ever sent to a server.**
 
-✨ Bonus: add a screenshot or GIF right here. A picture of the product working is worth 500 words of description (record one fast with https://gifcap.dev).
-
----
+<p align="center">
+<img src="docs/screenshots/game.png" alt="A fake lottery SMS in the game with three red flags highlighted and explained" width="49%">
+<img src="docs/screenshots/checker.png" alt="The message checker marking four red flags in a fake bank SMS" width="49%">
+</p>
+<p align="center">
+<img src="docs/screenshots/password-lab.png" alt="Password Lab showing a strength meter" width="49%">
+<img src="docs/screenshots/home-mobile-ky.png" alt="The home page on a phone, in Kyrgyz" width="22%">
+</p>
 
 # 🔧 How We Built It
 
-**🧠 Why judges care:** this is where technical judges check you actually built something. Specifics = credibility.
+PhishQuest is a static website with **no framework, no build step and no backend**, so it loads fast on a slow phone connection and anyone can run it by opening a file.
 
-**✍️ How to write it:** don't just list logos — say one sentence about WHAT each piece does for you.
+- **Frontend:** plain HTML, CSS and JavaScript (ES modules). Five pages: home, game, checker, Password Lab, learn.
+- **Design system:** CSS custom properties for colors, type and spacing (`css/tokens.css`), shared components and a separate motion layer (`css/motion.css`).
+- **Message checker:** a rule-based analyzer (`js/analyzer.js`) that finds red flags with regular expressions and Unicode script checks, for example a domain that mixes Latin and Cyrillic letters (`mbаnk.kg` with a Cyrillic "а").
+- **Translations:** our own small i18n module with all texts in English, Russian and Kyrgyz (`js/strings.js`). Plural forms use the browser's built-in `Intl.PluralRules`.
+- **Progress:** points, ranks, badges and streaks are saved in `localStorage` on the player's own device.
+- **Testing:** 125 unit tests with Node's built-in test runner, run by GitHub Actions on every push and pull request.
+- **Hosting:** GitHub Pages.
+- **Tools:** GitHub, Playwright for screenshots, and AI assistance (Claude) for code review and translations.
 
-- **Frontend:** React — *"the deck editor and review screen"*
-- **Backend:** Node.js + Express — *"handles uploads and talks to the AI"*
-- **AI / APIs:** OpenAI API — *"extracts key concepts from raw notes"*
-- **Database:** Firestore — *"saves decks per user"*
-- **Design / Team tools:** Figma, GitHub Projects
-
-✨ Bonus points: a tiny architecture diagram (draw it free at https://excalidraw.com) showing how the pieces talk to each other.
-
----
+```
+index.html  play.html  check.html  password.html  learn.html
+css/   tokens · base · components · pages · motion
+js/    scenarios · quiz · progress · analyzer · check · password · i18n · strings · storage
+tests/ analyzer · progress · scenarios · storage · strings
+```
 
 # 🧗 Challenges We Ran Into
 
-**🧠 Why judges care:** this is the most HUMAN section. Struggle + fix = a team that can actually ship.
-
-**✍️ How to write it:** use the formula **"We hit X → we tried Y → we landed on Z."** Never write "we faced many challenges" — name ONE real one.
-
-**Example:** *"Our AI kept turning definitions into riddles 🙃. We rewrote the prompt 14 times, then added a validation pass that rejects any card without a clear answer. Card quality went from 'meme material' to 'actually useful.'"*
-
----
+- **Three languages, three grammars.** "1 message, 2 messages, 5 messages" works differently in English, Russian and Kyrgyz. Hard-coded endings looked broken in Russian. We moved every text into one strings file, used `Intl.PluralRules` for counts, and added tests that fail if any language is missing a key.
+- **Scams that look exactly like the real thing.** The most dangerous links swap one Latin letter for an identical Cyrillic one, which a person cannot see. We added a check that looks at the alphabet of each letter in a domain, not just how it looks.
+- **Being fun without being annoying.** Animations made the game feel alive, but they can make some people dizzy. Every animation turns off when the system asks for reduced motion.
+- **Storage that never crashes the game.** Private browsing modes can block `localStorage`. All saving goes through a small wrapper that falls back safely, so the game still works.
 
 # 🏅 Accomplishments That We're Proud Of
 
-**🧠 Why judges care:** confidence is contagious. This is your highlight reel — own it.
-
-**✍️ How to write it:** numbers and firsts. "First time any of us deployed an app", "works end-to-end in 9 seconds", "survived 25 test uploads without crashing".
-
-**Example:** *"In 12 hours, four people who met at check-in shipped a working AI product — deployed, demoed, and already used by 6 classmates sitting near us."*
-
----
+- A complete, working product that anyone can use **right now** on a phone, in their own language.
+- **24 hand-written scenarios** based on scams that really circulate in Kyrgyzstan and nearby countries, each with explained red flags.
+- **Privacy by design:** no accounts, no tracking, no server. The checker never sends your message anywhere.
+- **125 automated tests** passing on every change, plus keyboard navigation, visible focus and screen reader labels throughout.
 
 # 📚 What We Learned
 
-**🧠 Why judges care:** hackathons are learning events — judges literally score growth at student events.
-
-**✍️ How to write it:** one technical lesson + one team lesson beats five vague ones.
-
-**Example:** *"Technical: prompt engineering is 10% writing and 90% testing. Team: assigning one 'integration owner' in hour two saved us from merge hell at 3 AM."*
-
----
+- **Technical:** good localization is more than translating words. Plurals, word order and text length all change the layout, so the design has to leave room for the longest language.
+- **Product:** people remember a red flag much better when they see it highlighted inside a message they just got wrong than when they read a list of rules.
 
 # 🔮 What's Next
 
-**🧠 Why judges care:** it shows the idea has a life after tonight — that's what "potential" scores mean.
-
-**✍️ How to write it:** 3 steps max, increasing ambition. **Next week → next semester → the dream.**
-
-**Example:**
-- *Next week:* shareable deck links
-- *Next semester:* pilot with FIU study groups
-- *The dream:* the default study tool for every intro course in Florida
-
----
+- **Next week:** more scenarios from scams people send us, including voice-call and WhatsApp scripts.
+- **Next semester:** a teacher mode so schools and universities can run a class session and see group results.
+- **The dream:** Uzbek, Kazakh and Tajik versions, so the whole region can practice spotting scams in their own language.
 
 # 👥 Team Members
 
-**🧠 Why judges care:** they want to know who did what — and so do future recruiters reading your repo.
-
-**✍️ How to write it:** name, role, one thing they owned, link. Make each person findable!
-
-**Example:**
-
 | Name | Role | Owned | Find them |
 |------|------|-------|-----------|
-| Maria P. | Frontend | Deck editor UI | [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/) |
-| Dev K. | Backend / AI | Prompt pipeline | [GitHub](https://github.com/) · [LinkedIn](https://linkedin.com/) |
+| Bonu | Designer and developer | Idea, design, game content, translations, development | [GitHub](https://github.com/UnityBonu) |
 
 ---
+
+# ▶️ Run It Yourself
+
+No installs needed. Full steps are in [prototype/README.md](prototype/README.md).
+
+```bash
+git clone https://github.com/UnityBonu/phishquest.git
+cd phishquest
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Run the tests (Node.js 20 or newer, no `npm install` needed):
+
+```bash
+npm test
+```
+
+# 🗺 Repository Map
+
+This project is a fork of the [Hack University starter project](https://github.com/HACKUNIVERSITYWORLDWIDE/starter-hackathon-project).
+
+```
+phishquest/
+├── README.md            ← you are here
+├── index.html …         ← the website (5 pages)
+├── css/  js/  img/      ← styles, game logic, logo
+├── tests/               ← 125 unit tests (npm test)
+├── docs/screenshots/    ← images used in this README
+├── devpost/             ← Devpost submission guide
+├── prototype/           ← how to run the project
+├── presentation/        ← pitch structure
+└── demo-video/          ← demo video script
+```
 
 # ✅ Final Submission Checklist
 
-Check everything off before the deadline:
-
-- [ ] Repository is **public**
-- [ ] Main README filled in (this file)
-- [ ] Code pushed and runs (or prototype is well-demonstrated)
-- [ ] [devpost/README.md](devpost/README.md) completed and copied to Devpost
-- [ ] [prototype/README.md](prototype/README.md) has working setup steps
-- [ ] Slides ready ([presentation/README.md](presentation/README.md))
-- [ ] Demo video recorded & uploaded ([demo-video/README.md](demo-video/README.md))
-- [ ] All links work in incognito mode (test them!)
-- [ ] Submitted on Devpost **before the deadline**
+- [x] Repository is **public** and a fork of the starter project
+- [x] Main README filled in
+- [x] Code pushed and runs, live at https://unitybonu.github.io/phishquest/
+- [x] [prototype/README.md](prototype/README.md) has working setup steps
+- [ ] [devpost/README.md](devpost/README.md) write-up copied to Devpost
+- [ ] Demo video recorded and uploaded ([demo-video/README.md](demo-video/README.md))
+- [ ] All links work in incognito mode
+- [ ] Submitted on Devpost **before the deadline** (Dec 31, 2026, 11:45 PM EST)
 
 ---
 
-# 🛠 Helpful Resources
-
-**Writing & READMEs**
-- README Generator — https://readme.so/
-- GitHub README Guide — https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
-- Awesome README examples — https://github.com/matiassingers/awesome-readme
-
-**Visuals**
-- Excalidraw (architecture diagrams) — https://excalidraw.com
-- GifCap (record a product GIF in-browser) — https://gifcap.dev
-- Shields.io (README badges) — https://shields.io
-
-**Pitch & Submission**
-- Google Slides — https://docs.google.com/presentation/
-- Canva Pitch Templates — https://www.canva.com/presentations/templates/pitch-deck/
-- Devpost — https://devpost.com/
-
-**Free builder tools**
-- Google Cloud Free Tier — https://cloud.google.com/free
-- Vercel (free hosting) — https://vercel.com
-- MLH Hacker Resources — https://hackp.ac/resources
-
----
-
-<p align="center"><strong>Built with ❤️ by the Hack University community. No prior experience required — just show up and build.</strong></p>
-
+<p align="center">Made for <strong>305 CodeFest</strong>, December 2026 · Built on the Hack University starter project</p>
