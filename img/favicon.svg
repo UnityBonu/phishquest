@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="PhishQuest">
+  <!-- A chat bubble whose tail is a fishhook: a message that is bait -->
+  <rect x="3" y="3" width="42" height="28" rx="9" fill="#17123B"/>
+  <rect x="10" y="11" width="22" height="4" rx="2" fill="#FFFFFF"/>
+  <rect x="10" y="19" width="16" height="5" rx="1.5" fill="#FFD83D"/>
+  <path d="M16 30v7.5a5.5 5.5 0 0 0 11 0V33" fill="none" stroke="#17123B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M27 31.5l-4 3.5" fill="none" stroke="#17123B" stroke-width="4" stroke-linecap="round"/>
+</svg>

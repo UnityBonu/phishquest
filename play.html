@@ -7,11 +7,11 @@
     <meta name="description" content="Phish or Legit? Decide for 10 messages and learn the red flags." />
 
     <!-- Fonts from Google Fonts -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎣</text></svg>" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -25,7 +25,10 @@
 
     <header class="site-header">
       <div class="container">
-        <a class="logo" href="index.html">Phish<span>Quest</span></a>
+        <a class="logo" href="index.html">
+          <img src="img/logo-mark.svg" alt="" width="36" height="36" />
+          <span>PhishQuest</span>
+        </a>
         <nav aria-label="Main">
           <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
             <span aria-hidden="true">☰</span>
@@ -44,7 +47,10 @@
     <main id="main">
       <section class="section">
         <div class="container quiz">
-          <h1>Phish or Legit?</h1>
+          <div class="page-head">
+            <h1>Phish or Legit?</h1>
+            <p class="muted">Read the message the way you would on your phone. Is it a scam or safe?</p>
+          </div>
 
           <!-- The game: one message at a time -->
           <div id="game">
@@ -56,22 +62,22 @@
               <div class="progress-bar" id="progress-bar"></div>
             </div>
 
-            <article class="message-card" id="message-card" aria-label="Message" tabindex="-1">
-              <p class="message-meta">
-                <span id="message-channel">SMS</span> · from
+            <article class="bubble message-card" id="message-card" aria-label="Message" tabindex="-1">
+              <p class="bubble-from">
                 <span id="message-sender">...</span>
+                <span class="channel" id="message-channel">SMS</span>
               </p>
-              <p class="message-text" id="message-text">Loading...</p>
+              <p class="bubble-text" id="message-text">Loading...</p>
             </article>
 
-            <div class="btn-row">
-              <button class="btn btn-danger" id="btn-phish">🎣 Phish</button>
-              <button class="btn btn-success" id="btn-legit">✅ Legit</button>
+            <div class="answer-row">
+              <button class="btn btn-danger" id="btn-phish">Phish</button>
+              <button class="btn btn-success" id="btn-legit">Legit</button>
             </div>
 
             <!-- aria-live: screen readers read the feedback out loud -->
             <div class="feedback" id="feedback" aria-live="polite"></div>
-            <button class="btn btn-primary" id="btn-next" hidden>Next →</button>
+            <button class="btn btn-primary" id="btn-next" hidden>Next message</button>
           </div>
 
           <!-- Results: shown after the last message -->
@@ -95,8 +101,10 @@
 
     <footer class="site-footer">
       <div class="container">
-        Made for 305 CodeFest December 2026 ·
-        <a href="https://github.com/UnityBonu/phishquest">Source on GitHub</a>
+        <div class="footer-inner">
+          <p>Made for 305 CodeFest, December 2026</p>
+          <a href="https://github.com/UnityBonu/phishquest">Source on GitHub</a>
+        </div>
       </div>
     </footer>
 

@@ -1,49 +1,56 @@
 /* ==========================================================
    tokens.css — PhishQuest design system
-   Every color, font, size and space used on the site lives here.
-   Change a value once and the whole site follows.
+   Idea: the site is a message feed you inspect. Scams get marked
+   with a yellow highlighter and circled in "lure" pink, the way a
+   teacher marks mistakes. Every color, font, size and space lives here.
    ========================================================== */
 
 :root {
   /* ---------- Colors ---------- */
-  --color-bg: #0f172a;        /* page background */
-  --color-surface: #1e293b;   /* cards, message bubbles */
-  --color-surface-2: #273449; /* hover / raised surfaces */
-  --color-border: #334155;    /* thin lines around cards */
-  --color-text: #f1f5f9;      /* main text */
-  --color-muted: #94a3b8;     /* secondary text */
-  --color-primary: #38bdf8;   /* buttons, links (dark text on top) */
-  --color-on-primary: #0f172a;
-  --color-success: #22c55e;   /* correct answer, strong password */
-  --color-danger: #f87171;    /* phish, wrong answer, weak password */
-  --color-warning: #fbbf24;   /* highlighted red flags, medium password */
+  --color-tide: #e9edfb;      /* page background: pale periwinkle, like a chat app */
+  --color-white: #ffffff;     /* message bubbles and panels */
+  --color-ink: #17123b;       /* text, logo, outlines: deep indigo ink */
+  --color-ink-soft: #4d4875;  /* secondary text (7:1 on tide) */
+  --color-line: #c9cfee;      /* thin borders */
+  --color-signal: #3b2be0;    /* main actions and links: ultramarine */
+  --color-signal-dark: #2a1db0;
+  --color-lure: #d81b5e;      /* phish, wrong answer, weak password */
+  --color-reef: #08785a;      /* legit, correct answer, strong password */
+  --color-marker: #ffd83d;    /* highlighter on red flags */
+  --color-amber: #b45309;     /* "okay" password level */
 
   /* ---------- Fonts ---------- */
-  --font-heading: "Space Grotesk", system-ui, sans-serif;
-  --font-body: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  /* Unbounded: wide, round, game-like. Golos Text: clear UI text.
+     Both include Cyrillic, so the site can be translated later. */
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-body: "Golos Text", system-ui, sans-serif;
 
-  /* ---------- Type scale (each step x1.25) ---------- */
+  /* ---------- Type scale (perfect fourth, x1.333) ---------- */
   --text-sm: 0.875rem;  /* 14px */
   --text-base: 1rem;    /* 16px */
-  --text-lg: 1.25rem;   /* 20px */
-  --text-xl: 1.5625rem; /* 25px */
-  --text-2xl: 1.9531rem;/* 31px */
-  --text-3xl: 2.4414rem;/* 39px */
+  --text-md: 1.125rem;  /* 18px, message text */
+  --text-lg: 1.333rem;  /* 21px */
+  --text-xl: 1.777rem;  /* 28px */
+  --text-2xl: 2.369rem; /* 38px */
+  --text-3xl: 3.157rem; /* 50px */
+  --text-4xl: 4.209rem; /* 67px, home headline */
 
   /* ---------- Spacing (only use these) ---------- */
-  --space-1: 0.25rem; /* 4px */
-  --space-2: 0.5rem;  /* 8px */
-  --space-3: 0.75rem; /* 12px */
-  --space-4: 1rem;    /* 16px */
-  --space-6: 1.5rem;  /* 24px */
-  --space-8: 2rem;    /* 32px */
-  --space-12: 3rem;   /* 48px */
-  --space-16: 4rem;   /* 64px */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 
   /* ---------- Shapes ---------- */
-  --radius-sm: 8px;   /* buttons, inputs */
-  --radius-lg: 16px;  /* cards */
-  --content-width: 960px;
-  --tap-size: 44px;   /* minimum height for anything you tap */
+  --radius-bubble: 22px;  /* message bubbles: one corner stays tight */
+  --radius-panel: 14px;   /* panels and inputs */
+  --radius-pill: 999px;   /* buttons and badges */
+  --press-depth: 4px;     /* how far a button "sinks" when pressed */
+  --content-width: 1080px;
+  --reading-width: 720px;
+  --tap-size: 48px;       /* minimum height for anything you tap */
 }

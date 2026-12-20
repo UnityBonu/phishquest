@@ -7,11 +7,11 @@
     <meta name="description" content="Learn to spot phishing messages and build strong passwords through a short, fun quiz game." />
 
     <!-- Fonts from Google Fonts -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎣</text></svg>" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -25,7 +25,10 @@
 
     <header class="site-header">
       <div class="container">
-        <a class="logo" href="index.html">Phish<span>Quest</span></a>
+        <a class="logo" href="index.html">
+          <img src="img/logo-mark.svg" alt="" width="36" height="36" />
+          <span>PhishQuest</span>
+        </a>
         <nav aria-label="Main">
           <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
             <span aria-hidden="true">☰</span>
@@ -42,42 +45,65 @@
     </header>
 
     <main id="main">
-    <section class="hero">
-      <div class="container">
-        <h1>Spot the scam before it spots you.</h1>
-        <p>10 real-looking messages. Some are safe, some are traps. Can you tell which is which?</p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="play.html">Start playing</a>
-          <a class="btn btn-secondary" href="password.html">Test a password</a>
-        </div>
-      </div>
-    </section>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <h1 class="hero-title">Spot the scam before it spots you.</h1>
+            <p class="hero-lede">
+              Read 10 messages from SMS, email and Telegram. Some are safe, some are traps.
+              Decide which is which, then see every red flag explained.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="play.html">Start playing</a>
+              <a class="btn btn-secondary" href="password.html">Test a password</a>
+            </div>
+          </div>
 
-    <section class="section" aria-labelledby="types-title">
-      <div class="container">
-        <h2 id="types-title">Scams come from everywhere</h2>
-        <div class="card-grid">
-          <article class="card">
-            <h3>📱 SMS</h3>
-            <p class="muted">"Your card is blocked. Verify now…" Fake bank and payment texts.</p>
-          </article>
-          <article class="card">
-            <h3>✉️ Email</h3>
-            <p class="muted">Fake scholarship offers, password resets and delivery notices.</p>
-          </article>
-          <article class="card">
-            <h3>💬 Telegram</h3>
-            <p class="muted">"Free Premium", giveaways and friends asking for a code.</p>
-          </article>
+          <!-- Example from the game: one scam with its red flag marked, one safe message -->
+          <figure class="hero-feed" aria-label="Example: a scam text with its fake link circled, next to a safe message">
+            <div class="bubble">
+              <p class="bubble-from">+998 90 123 45 67 <span class="channel">SMS</span></p>
+              <p class="bubble-text">
+                Your Click card is blocked. Verify now:
+                <span class="flagged">click-uz-secure.top/verify<svg viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M30 8C70 0 160 2 190 18c14 10 4 30-40 36-50 7-120 4-140-12C-6 30 20 6 60 4"/></svg></span>
+              </p>
+            </div>
+            <figcaption class="annotation">
+              <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M24 26C10 24 6 16 6 4M2 9l4-6 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Fake domain. The real one is click.uz
+            </figcaption>
+            <div class="bubble bubble-safe">
+              <p class="bubble-from">Rayana <span class="channel">Telegram</span></p>
+              <p class="bubble-text">Want to go to a cafe for tea tomorrow?</p>
+              <span class="stamp">Legit: a friend, no link</span>
+            </div>
+          </figure>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <section class="section" aria-label="Ways to practice">
+        <div class="container modes">
+          <div class="mode mode-play">
+            <h2>Phish or Legit?</h2>
+            <p>Fake bank texts, scholarship emails, "free Premium" in Telegram. Ten real-looking messages, one decision each, and a short lesson after every answer.</p>
+            <a class="btn btn-primary" href="play.html">Play 10 messages</a>
+          </div>
+          <div class="mode mode-lab">
+            <h2>Password Lab</h2>
+            <div class="mini-meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <p class="muted">See how long a password would take to crack, and get a passphrase you can remember.</p>
+            <a class="btn btn-secondary" href="password.html">Open the lab</a>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="site-footer">
       <div class="container">
-        Made for 305 CodeFest December 2026 ·
-        <a href="https://github.com/UnityBonu/phishquest">Source on GitHub</a>
+        <div class="footer-inner">
+          <p>Made for 305 CodeFest, December 2026</p>
+          <a href="https://github.com/UnityBonu/phishquest">Source on GitHub</a>
+        </div>
       </div>
     </footer>
 
