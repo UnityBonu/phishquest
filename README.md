@@ -1,3 +1,24 @@
+# 🎣 PhishQuest
+
+**Play it live: https://unitybonu.github.io/phishquest/**
+
+PhishQuest teaches you to spot online scams in a few minutes.
+
+- **Phish or Legit?** Read 10 real-looking SMS, email and Telegram messages and decide if each one is a scam. After every answer the red flags are highlighted and explained, and the results screen reviews your mistakes.
+- **Password Lab:** check how strong a password really is and generate a strong passphrase.
+
+Everything runs in your browser. Nothing is sent to a server.
+
+### Run it on your computer
+
+Open `index.html` in a browser, or run `python3 -m http.server` in this folder and open http://localhost:8000.
+
+### Run the tests
+
+Needs Node.js 20 or newer, no installs: `npm test`. The tests also run on GitHub for every pull request.
+
+---
+
 <h1 align="center">🚀 Hackathon Starter Project</h1>
 <h3 align="center"><em>Your complete template for a winning hackathon submission — by Hack University</em></h3>
 

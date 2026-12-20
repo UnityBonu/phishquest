@@ -15,6 +15,7 @@ let current = 0; // index of the message on screen (0 = first)
 let score = 0; // correct answers
 let streak = 0; // correct answers in a row right now
 let bestStreak = 0; // longest streak in this game
+let mistakes = []; // messages the player got wrong, for the review at the end
 
 // ---------- Find the elements on the page once ----------
 const gameEl = document.querySelector("#game");
@@ -30,6 +31,9 @@ const legitBtn = document.querySelector("#btn-legit");
 const feedbackEl = document.querySelector("#feedback");
 const nextBtn = document.querySelector("#btn-next");
 const againBtn = document.querySelector("#btn-again");
+const cardEl = document.querySelector("#message-card");
+const reviewEl = document.querySelector("#result-review");
+const reviewListEl = document.querySelector("#review-list");
 
 const CHANNEL_ICONS = { sms: "📱 SMS", email: "✉️ Email", telegram: "💬 Telegram" };
 
@@ -44,20 +48,23 @@ function shuffle(list) {
 }
 
 // ---------- Start or restart the game ----------
-function startGame() {
+// moveFocus is false on the first page load, so we don't jump over
+// the menu and the skip link before the player has done anything.
+function startGame(moveFocus = true) {
   messages = shuffle(scenarios);
   current = 0;
   score = 0;
   streak = 0;
   bestStreak = 0;
+  mistakes = [];
 
   resultsEl.hidden = true;
   gameEl.hidden = false;
-  showMessage();
+  showMessage(moveFocus);
 }
 
 // ---------- Show the current message ----------
-function showMessage() {
+function showMessage(moveFocus = true) {
   const message = messages[current];
 
   channelEl.textContent = CHANNEL_ICONS[message.channel];
@@ -74,7 +81,10 @@ function showMessage() {
   phishBtn.disabled = false;
   legitBtn.disabled = false;
   nextBtn.hidden = true;
-  phishBtn.focus();
+
+  // Move focus to the new message, so screen readers read it out loud
+  // and keyboard players can press Tab once to reach the answer buttons.
+  if (moveFocus) cardEl.focus();
 }
 
 // ---------- Highlight the red flags inside the message text ----------
@@ -118,6 +128,7 @@ function answer(playerSaysPhish) {
     bestStreak = Math.max(bestStreak, streak);
   } else {
     streak = 0;
+    mistakes.push(message);
   }
   scoreEl.textContent = `Score: ${score}`;
 
@@ -209,6 +220,18 @@ function showResults() {
     badgesEl.append(li);
   }
 
+  // Review: the messages the player got wrong, with the main lesson
+  reviewListEl.innerHTML = "";
+  for (const missed of mistakes) {
+    const li = document.createElement("li");
+    const strong = document.createElement("strong");
+    strong.textContent = `${missed.isPhish ? "Phish" : "Legit"} · ${missed.sender}: `;
+    const lesson = missed.isPhish ? missed.redFlags[0].why : missed.whySafe;
+    li.append(strong, lesson);
+    reviewListEl.append(li);
+  }
+  reviewEl.hidden = mistakes.length === 0;
+
   // Best score saved in the browser
   const isRecord = saveBestScore(score);
   document.querySelector("#result-best").textContent = isRecord
@@ -222,6 +245,6 @@ function showResults() {
 phishBtn.addEventListener("click", () => answer(true));
 legitBtn.addEventListener("click", () => answer(false));
 nextBtn.addEventListener("click", next);
-againBtn.addEventListener("click", startGame);
+againBtn.addEventListener("click", () => startGame());
 
-startGame();
+startGame(false);

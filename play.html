@@ -7,6 +7,7 @@
     <meta name="description" content="Phish or Legit? Decide for 10 messages and learn the red flags." />
 
     <!-- Fonts from Google Fonts -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎣</text></svg>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -55,7 +56,7 @@
               <div class="progress-bar" id="progress-bar"></div>
             </div>
 
-            <article class="message-card" aria-label="Message">
+            <article class="message-card" id="message-card" aria-label="Message" tabindex="-1">
               <p class="message-meta">
                 <span id="message-channel">SMS</span> · from
                 <span id="message-sender">...</span>
@@ -78,6 +79,10 @@
             <h2 id="result-score" tabindex="-1">You scored 0 / 10</h2>
             <p id="result-message"></p>
             <ul class="badge-list" id="result-badges"></ul>
+            <div class="review" id="result-review" hidden>
+              <h3>Review your mistakes</h3>
+              <ul class="review-list" id="review-list"></ul>
+            </div>
             <p class="muted" id="result-best"></p>
             <div class="btn-row">
               <button class="btn btn-primary" id="btn-again">Play again</button>
