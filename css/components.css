@@ -168,7 +168,22 @@
 .btn-row {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-3);
+}
+
+/* Buttons that come one after another never touch:
+   any button or group that follows another one gets space above it. */
+.btn-row + .btn-row,
+.btn-row + .btn,
+.answer-row + .btn,
+.btn + .btn-row {
+  margin-top: var(--space-4);
+}
+
+/* The "Next message" button always keeps its distance from what is above it */
+#btn-next {
+  margin-top: var(--space-6);
 }
 
 /* ---------- Panels (plain white boxes) ---------- */
@@ -522,7 +537,7 @@
 }
 
 .feedback {
-  margin: var(--space-6) 0;
+  margin: var(--space-6) 0 0;
   padding: var(--space-6);
   background: var(--color-white);
   border: 2px solid var(--color-line);
@@ -707,8 +722,13 @@
   overflow-wrap: anywhere;
 }
 
-.generated:empty {
+.generated:empty,
+.copy-status:empty {
   display: none;
+}
+
+.copy-status {
+  margin: 0;
 }
 
 .tips {
