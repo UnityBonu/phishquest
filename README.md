@@ -58,7 +58,7 @@ PhishQuest is a static website with **no framework, no build step and no backend
 - **Progress:** points, ranks, badges and streaks are saved in `localStorage` on the player's own device.
 - **Testing:** 125 unit tests with Node's built-in test runner, run by GitHub Actions on every push and pull request.
 - **Hosting:** GitHub Pages.
-- **Tools:** GitHub, Playwright for screenshots, and AI assistance (Claude) for code review and translations.
+- **Built with AI:** this is a solo project made with Claude (Anthropic) as an AI pair programmer. I chose the idea, wrote the first scenarios, set the direction and reviewed and merged every change. Claude wrote most of the code, most of the scenarios, the Russian and Kyrgyz translations, this README, and the demo video with its AI voice-over.
 
 ```
 index.html  play.html  check.html  password.html  learn.html
@@ -77,7 +77,7 @@ tests/ analyzer · progress · scenarios · storage · strings
 # 🏅 Accomplishments That We're Proud Of
 
 - A complete, working product that anyone can use **right now** on a phone, in their own language.
-- **24 hand-written scenarios** based on scams that really circulate in Kyrgyzstan and nearby countries, each with explained red flags.
+- **24 scenarios** based on scams that really circulate in Kyrgyzstan and nearby countries, each with explained red flags.
 - **Privacy by design:** no accounts, no tracking, no server. The checker never sends your message anywhere.
 - **125 automated tests** passing on every change, plus keyboard navigation, visible focus and screen reader labels throughout.
 
