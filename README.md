@@ -7,6 +7,7 @@ PhishQuest helps people in Kyrgyzstan and Central Asia learn to recognize scam m
 
 <p align="center">
 <strong>▶️ Play it live: <a href="https://unitybonu.github.io/phishquest/">unitybonu.github.io/phishquest</a></strong><br>
+<strong>🎬 Demo video (2 min): <a href="https://youtu.be/yoQi5CDCmW0">youtu.be/yoQi5CDCmW0</a></strong><br>
 Themes: Cybersecurity · Education · Beginner Friendly
 </p>
 
@@ -139,7 +140,7 @@ phishquest/
 - [x] Code pushed and runs, live at https://unitybonu.github.io/phishquest/
 - [x] [prototype/README.md](prototype/README.md) has working setup steps
 - [ ] [devpost/README.md](devpost/README.md) write-up copied to Devpost
-- [ ] Demo video recorded and uploaded ([demo-video/README.md](demo-video/README.md))
+- [x] Demo video recorded and uploaded: https://youtu.be/yoQi5CDCmW0
 - [ ] All links work in incognito mode
 - [ ] Submitted on Devpost **before the deadline** (Dec 31, 2026, 11:45 PM EST)
 
